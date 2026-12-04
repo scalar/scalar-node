@@ -294,6 +294,11 @@ export interface GithubProject {
   publishStatus: string;
   publishMessage: string;
   /**
+   * @format uuid
+   * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+   */
+  privacyRevision?: string;
+  /**
    * @minLength 5
    */
   userInfoHookSecretUid?: Shared.Nanoid | null;
@@ -335,6 +340,7 @@ export interface ActiveDeployment {
    * @maximum 9007199254740991
    */
   publishedAt: Shared.Timestamp;
+  searchForAgentsEnabled?: boolean;
 }
 
 export type Slug = string;
@@ -393,7 +399,7 @@ export interface ScalarDocListProjectsResponse {
 
 export interface ScalarDocCreateProjectParams {
   name: string;
-  provider: 'forgejo' | 'github' | 'bitbucket';
+  provider: 'forgejo' | 'github' | 'bitbucket' | 'gitlab';
   /**
    * @minLength 1
    * @maxLength 60
@@ -404,6 +410,7 @@ export interface ScalarDocCreateProjectParams {
   blank?: boolean;
   githubRepository?: ScalarDocCreateProjectParams.GithubRepository;
   bitbucketRepository?: ScalarDocCreateProjectParams.BitbucketRepository;
+  gitlabRepository?: ScalarDocCreateProjectParams.GitlabRepository;
 }
 
 export namespace ScalarDocCreateProjectParams {
@@ -423,6 +430,14 @@ export namespace ScalarDocCreateProjectParams {
   export interface BitbucketRepository {
     workspaceUuid: string;
     repoUuid: string;
+  }
+
+  export interface GitlabRepository {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    id: number;
   }
 }
 
@@ -447,7 +462,7 @@ export type ScalarDocUpdateProjectResponse = null;
 export type ScalarDocDeleteProjectResponse = null;
 
 export interface ScalarDocPublishProjectParams {
-  commitSha?: string;
+  commitSha?: '' | (string & {});
   preview?: boolean;
   configPath?: string;
 }

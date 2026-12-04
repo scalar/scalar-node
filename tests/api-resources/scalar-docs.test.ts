@@ -97,6 +97,9 @@ describe.concurrent('resource scalarDocs', () => {
           workspaceUuid: '{12345678-1234-4234-8234-123456789abc}',
           repoUuid: '{abcdef01-1234-4234-8234-123456789abc}',
         },
+        gitlabRepository: {
+          id: 278964,
+        },
       });
     },
   );
