@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.10.0](https://github.com/scalar/scalar-node/compare/v0.9.0...v0.10.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add body field gitlabRepository on scalarDocs.createProject ([e3f8f41](https://github.com/scalar/scalar-node/commit/e3f8f411ce02ae520639e56ecba75f37dee0aacb))
+* **api:** update SDK surface (2 changes) ([9d776cc](https://github.com/scalar/scalar-node/commit/9d776cca7cffa0623492bd06f7e4b3d3b220eefb))
+
+
+### Chores
+
+* **api:** regenerate SDK ([8110e5a](https://github.com/scalar/scalar-node/commit/8110e5a6b789e7dc155bce76f3fa2f76f97ea835))
+* **api:** regenerate SDK ([cd4091a](https://github.com/scalar/scalar-node/commit/cd4091a65b407a82a1fa1f675915cb0a7f08bdf5))
+
 ## [0.9.0](https://github.com/scalar/scalar-node/compare/v0.8.0...v0.9.0) (2026-11-25)
 
 
