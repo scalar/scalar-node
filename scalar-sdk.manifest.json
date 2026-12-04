@@ -13542,7 +13542,8 @@
         "blank",
         "provider",
         "githubRepository",
-        "bitbucketRepository"
+        "bitbucketRepository",
+        "gitlabRepository"
       ],
       "publicBodyParams": [
         "name",
@@ -13551,7 +13552,8 @@
         "blank",
         "provider",
         "githubRepository",
-        "bitbucketRepository"
+        "bitbucketRepository",
+        "gitlabRepository"
       ],
       "bodyParamDetails": [
         {
@@ -13580,6 +13582,10 @@
         },
         {
           "name": "bitbucketRepository",
+          "required": false
+        },
+        {
+          "name": "gitlabRepository",
           "required": false
         }
       ],

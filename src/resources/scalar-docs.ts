@@ -393,7 +393,7 @@ export interface ScalarDocListProjectsResponse {
 
 export interface ScalarDocCreateProjectParams {
   name: string;
-  provider: 'forgejo' | 'github' | 'bitbucket';
+  provider: 'forgejo' | 'github' | 'bitbucket' | 'gitlab';
   /**
    * @minLength 1
    * @maxLength 60
@@ -404,6 +404,7 @@ export interface ScalarDocCreateProjectParams {
   blank?: boolean;
   githubRepository?: ScalarDocCreateProjectParams.GithubRepository;
   bitbucketRepository?: ScalarDocCreateProjectParams.BitbucketRepository;
+  gitlabRepository?: ScalarDocCreateProjectParams.GitlabRepository;
 }
 
 export namespace ScalarDocCreateProjectParams {
@@ -423,6 +424,14 @@ export namespace ScalarDocCreateProjectParams {
   export interface BitbucketRepository {
     workspaceUuid: string;
     repoUuid: string;
+  }
+
+  export interface GitlabRepository {
+    /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+    id: number;
   }
 }
 
