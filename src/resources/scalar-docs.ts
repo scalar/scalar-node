@@ -303,6 +303,11 @@ export interface GithubProject {
    */
   userInfoHookSecretUid?: Shared.Nanoid | null;
   typesenseId?: number;
+  /**
+   * @maximum 15552000
+   * @exclusiveMinimum 0
+   */
+  signInExpirySeconds?: number | null;
   repository?: GithubProjectRepository | null;
 }
 
