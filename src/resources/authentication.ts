@@ -30,7 +30,7 @@ export class Authentication extends APIResource {
   }
 
   /**
-   * Get the authenticated user, including their available teams and theme.
+   * Get the authenticated user, including their available teams and theme, and the team and role this token acts with.
    *
    * @param {RequestOptions} [options] - Options to apply to the request, such as headers and an abort signal.
    * @returns {APIPromise<User>} Default Response
@@ -62,13 +62,25 @@ export interface User {
   updatedAt: Shared.Timestamp;
   /**
    * @format email
-   * @pattern ^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+   * @pattern ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
    */
   email: InvitesAPI.Email;
-  activeTeamId: string | null;
   hasGithub: boolean;
   teams: Array<TeamSummary>;
+  /**
+   * The team a new sign-in by the user starts in. It can differ from `teamUid`, the team this token acts in.
+   */
+  activeTeamId: string | null;
+  /**
+   * The team this token acts in.
+   * @minLength 5
+   */
+  teamUid: Shared.Nanoid;
   theme?: string;
+  /**
+   * The role this token acts with in `teamUid`: the role of the member, lowered to what the scopes of the token allow.
+   */
+  role?: InvitesAPI.Role;
 }
 
 export interface TeamSummary {
