@@ -1205,7 +1205,7 @@ export class Scalar {
     optionName: string,
     value: string | AuthTokenProvider | null | undefined,
   ): Promise<string | undefined> {
-    if (value == null) return undefined;
+    if (value == null || value === '') return undefined;
     const token = typeof value === 'function' ? await value() : value;
     if (!token) throw new Errors.ScalarError(`Expected '${optionName}' to resolve to a non-empty string.`);
     return token;
@@ -1215,7 +1215,7 @@ export class Scalar {
     optionName: string,
     value: string | AuthTokenProvider | null | undefined,
   ): string | undefined {
-    if (value == null) return undefined;
+    if (value == null || value === '') return undefined;
     const token = typeof value === 'function' ? value() : value;
     if (typeof token !== 'string' || !token)
       throw new Errors.ScalarError(`Expected '${optionName}' to resolve to a non-empty string.`);

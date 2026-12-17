@@ -63,6 +63,7 @@ describe.concurrent('resource scalarDocs', () => {
     'listProjects: required and optional params',
     async () => {
       const scalarDoc = await client.scalarDocs.listProjects({
+        cursor: 'UakgbKJ5m9gl0JDMbcJqL',
         limit: 20,
       });
     },
@@ -158,6 +159,7 @@ describe.concurrent('resource scalarDocs', () => {
     async () => {
       const scalarDoc = await client.scalarDocs.publishProject('acme-docs', {
         commitSha: '0123456789abcdef0123456789abcdef01234567',
+        uploadUid: 'x',
         preview: false,
         configPath: 'scalar.config.json',
       });
