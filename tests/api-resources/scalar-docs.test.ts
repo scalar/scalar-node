@@ -133,6 +133,7 @@ describe.concurrent('resource scalarDocs', () => {
         activeThemeId: 'TakgbKJ5m9gl0JDMbcJqL',
         agentEnabled: true,
         analyticsEnabled: true,
+        promotion: 'manual',
       });
     },
   );

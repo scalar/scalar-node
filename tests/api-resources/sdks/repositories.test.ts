@@ -14,7 +14,6 @@ describe.concurrent('resource repositories', () => {
       const repository = await client.sdks.repositories.link('UakgbKJ5m9gl0JDMbcJqL', {
         language: 'typescript',
         repositoryId: 123456789,
-        baseBranch: 'main',
       });
     },
   );
