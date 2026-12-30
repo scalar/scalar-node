@@ -8,7 +8,7 @@ import type * as Shared from '../shared';
 
 export class Repositories extends APIResource {
   /**
-   * Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under automatic promotion; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
+   * Link an existing language target to a GitHub repository accessible through the Scalar GitHub App. Requires team edit permission and a paid SDK automation plan. Native delivery writes at the repository root; use a separate repository for each target. Directory fields are unsupported. Linking can immediately sync the current build under an automatic policy; pass promotion: manual to hold it back. If GitHub access is missing, connect GitHub and grant the App access in Scalar Dashboard before retrying.
    *
    * @param {Shared.Nanoid} uid
    * @param {RepositoryLinkParams} body - The request body to send.
@@ -20,7 +20,6 @@ export class Repositories extends APIResource {
    * const repository = await client.sdks.repositories.link('UakgbKJ5m9gl0JDMbcJqL', {
    *   language: 'typescript',
    *   repositoryId: 123456789,
-   *   baseBranch: 'main',
    * });
    * ```
    */
@@ -132,12 +131,12 @@ export interface RepositoryLinkParams {
    */
   repositoryId: number;
   /**
-   * Release promote branch. Platform-managed branches such as scalar-next and scalar-generated are reserved.
+   * Release promote branch, which cannot be a platform-managed one such as scalar-next or scalar-generated; omit to keep the branch the config declares, or `main` when it declares none or a platform-managed one.
    * @minLength 1
    */
-  baseBranch: string;
+  baseBranch?: string;
   /**
-   * Controls when a build becomes current and syncs to GitHub. Omit to preserve the saved policy.
+   * Controls when a build becomes current and syncs to GitHub. The target follows the team's production policy unless it sets its own; a value equal to the team's is not stored. Omit to keep the current setting.
    */
   promotion?: 'automatic' | 'manual';
   prereleaseType?: string;

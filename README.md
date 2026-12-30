@@ -16,6 +16,8 @@ The full API of this library can be found in [api.md](./api.md).
 - [Client Options](#client-options)
 - [Request Options](#request-options)
 - [Retries and Timeouts](#retries-and-timeouts)
+- [Raw responses](#raw-responses)
+- [Undocumented requests](#undocumented-requests)
 - [Helpers](#helpers)
 - [Logging](#logging)
 - [Requirements](#requirements)
@@ -138,9 +140,36 @@ Generated clients support request timeouts and retry temporary failures such as 
 
 <br />
 
+## Raw responses
+
+Chain `.withResponse()` onto a call to get the parsed value together with the fetch `Response` it came from:
+
+```ts
+const { data: registry, response: httpResponse } = await client.registry.listAllAPIDocuments().withResponse();
+console.log(httpResponse.status, httpResponse.headers);
+```
+
+`.asResponse()` returns the `Response` without reading its body, so you can read it yourself, for example as a stream. The request timeout stops applying once it resolves, so a slow body is read at your own pace.
+
+<br />
+
+## Undocumented requests
+
+For an endpoint the SDK has no method for, call the client’s `get`, `post`, `put`, `patch` or `delete` with a path relative to the base URL and a request options object (`body`, `query`, `headers` and the rest). These calls go through the client’s authentication, retries and timeouts:
+
+```ts
+const result = await client.post<{ id: string }>('/undocumented/endpoint', {
+  body: { name: 'value' },
+  query: { dry_run: true },
+});
+```
+
+The type argument names what the response body is parsed as; the SDK does not check it.
+
+<br />
+
 ## Helpers
 
-- Use `.withResponse()` on any request to inspect both parsed data and the raw `Response` object.
 - Every operation returns an `APIPromise`, so you can `await` it directly or chain `.withResponse()`.
 
 <br />

@@ -461,6 +461,10 @@ export interface RegistryCreateAPIDocumentVersionParams {
    * Body param
    */
   force?: boolean;
+  /**
+   * Body param: Make this the current version of the document or, for a tagged version such as `1.0.0-beta`, of that tag only. Defaults to true; send false to add the version without making it current. Either way, linked SDKs build a new untagged version, and those builds can become current and sync to their repositories.
+   */
+  isCurrent?: boolean;
 }
 
 export interface RegistryCreateAPIDocumentAccessGroupParams {

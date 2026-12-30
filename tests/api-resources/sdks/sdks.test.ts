@@ -20,6 +20,9 @@ describe.concurrent('resource sdks', () => {
     'list: required and optional params',
     async () => {
       const sdk = await client.sdks.list({
+        cursor: 'UakgbKJ5m9gl0JDMbcJqL',
+        namespace: 'acme',
+        slug: 'acme-api',
         limit: 20,
       });
     },
@@ -100,6 +103,7 @@ describe.concurrent('resource sdks', () => {
         version: '1.2.0',
         customCodeRef: 'scalar-next',
         languages: ['typescript'],
+        config: '{"targets":{"typescript":{"packageName":"@acme/sdk"}}}',
       });
     },
   );
